@@ -1,0 +1,15 @@
+Skema,Model,Parameter,mean,std
+5-fold acak,DBSCAN,"eps 3,5 / min 10",0.406,0.095
+5-fold acak,K-Means,k=2,0.11,0.006
+5-fold acak,GMM,k=2,0.086,0.009
+5-fold acak,Agglomerative,k=2,0.141,0.014
+5-fold acak,K-Means,k=3,0.112,0.006
+5-fold acak,GMM,k=3,0.053,0.03
+5-fold acak,Agglomerative,k=3,0.129,0.015
+5 blok waktu,DBSCAN,"eps 3,5 / min 10",0.42,0.143
+5 blok waktu,K-Means,k=2,0.095,0.037
+5 blok waktu,GMM,k=2,0.102,0.026
+5 blok waktu,Agglomerative,k=2,0.165,0.029
+5 blok waktu,K-Means,k=3,0.097,0.025
+5 blok waktu,GMM,k=3,0.08,0.013
+5 blok waktu,Agglomerative,k=3,0.148,0.028

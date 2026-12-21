@@ -1,0 +1,7 @@
+Model,k,ARI terhadap DBSCAN
+K-Means,2,-0.005
+GMM,2,0.019
+Agglomerative,2,-0.012
+K-Means,3,-0.005
+GMM,3,0.021
+Agglomerative,3,0.021

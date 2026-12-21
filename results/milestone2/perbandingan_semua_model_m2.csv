@@ -1,0 +1,27 @@
+Model,k,Data,Titik dihitung,Jumlah titik,Silhouette,Davies-Bouldin,Calinski-Harabasz
+K-Means,2,Latih,semua titik,6719,0.101,3.317,496.294
+K-Means,2,Latih,non-noise DBSCAN,6064,0.107,3.056,539.871
+K-Means,2,Uji,semua titik,1680,0.101,3.23,108.386
+K-Means,2,Uji,non-noise DBSCAN,1515,0.118,2.962,144.577
+GMM,2,Latih,semua titik,6719,0.112,4.289,323.599
+GMM,2,Latih,non-noise DBSCAN,6064,0.093,4.664,232.87
+GMM,2,Uji,semua titik,1680,0.113,4.371,66.042
+GMM,2,Uji,non-noise DBSCAN,1515,0.089,4.746,56.069
+Agglomerative,2,Latih,semua titik,6719,0.073,2.643,330.697
+Agglomerative,2,Latih,non-noise DBSCAN,6064,0.11,2.467,395.47
+Agglomerative,2,Uji,semua titik,1680,0.119,2.611,101.794
+Agglomerative,2,Uji,non-noise DBSCAN,1515,0.131,2.344,132.788
+K-Means,3,Latih,semua titik,6719,0.099,2.81,489.419
+K-Means,3,Latih,non-noise DBSCAN,6064,0.109,2.603,532.442
+K-Means,3,Uji,semua titik,1680,0.103,2.742,105.16
+K-Means,3,Uji,non-noise DBSCAN,1515,0.12,2.499,144.496
+GMM,3,Latih,semua titik,6719,0.068,4.368,250.217
+GMM,3,Latih,non-noise DBSCAN,6064,0.071,4.309,187.081
+GMM,3,Uji,semua titik,1680,0.062,4.372,51.29
+GMM,3,Uji,non-noise DBSCAN,1515,0.07,4.288,46.263
+Agglomerative,3,Latih,semua titik,6719,0.081,3.486,332.698
+Agglomerative,3,Latih,non-noise DBSCAN,6064,0.105,3.448,325.646
+Agglomerative,3,Uji,semua titik,1680,0.109,3.266,89.081
+Agglomerative,3,Uji,non-noise DBSCAN,1515,0.126,3.187,102.086
+DBSCAN,,Latih,non-noise DBSCAN,6064,0.245,0.953,90.578
+DBSCAN,,Uji,non-noise DBSCAN,1515,0.45,0.756,56.048
