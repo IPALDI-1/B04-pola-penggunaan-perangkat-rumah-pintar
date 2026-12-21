@@ -1,0 +1,5 @@
+Konfigurasi,Jumlah fitur,Keterangan
+A Original,22,22 fitur asli
+B Engineered,24,A + log1p(W) + 2 agregat
+C Selected,21,A tanpa Garage door [kW]
+D Engineered+Selected,23,B tanpa Garage door log[W]

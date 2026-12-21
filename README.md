@@ -1,6 +1,6 @@
 # B04 - Pola Penggunaan Perangkat Rumah Pintar
 
-Repository ini memuat artefak project mata kuliah **IF2116 Pembelajaran Mesin**: **UTS Milestone 1** dan **Milestone 2**.
+Repository ini memuat artefak project mata kuliah **IF2116 Pembelajaran Mesin**: **UTS Milestone 1**, **Milestone 2**, dan **Milestone 3**.
 
 | | |
 |---|---|
@@ -14,7 +14,7 @@ Repository ini memuat artefak project mata kuliah **IF2116 Pembelajaran Mesin**:
 Pola penggunaan perangkat listrik pada sebuah rumah pintar berbeda-beda menurut waktu dan kondisi cuaca, tetapi pola tersebut belum terlihat jelas dari data konsumsi mentah. Project ini mengelompokkan jam-jam penggunaan listrik ke dalam cluster dengan karakteristik konsumsi perangkat yang serupa, lalu menafsirkannya sebagai pola penggunaan perangkat.
 
 - **Jenis masalah:** unsupervised learning (clustering), tanpa target atau label.
-- **Metode:** K-Means (baseline), Gaussian Mixture Model dan Agglomerative Clustering (kandidat), PCA (uji reduksi dimensi). Milestone 2 menambahkan **DBSCAN**.
+- **Metode:** K-Means (baseline), Gaussian Mixture Model dan Agglomerative Clustering (kandidat), PCA (uji reduksi dimensi). Milestone 2 menambahkan **DBSCAN**. Milestone 3 menguji **feature engineering dan feature selection** pada K-Means dan Agglomerative.
 - **Unit observasi:** satu jam (agregasi rata-rata dari data per menit), 8.399 observasi dan 22 fitur.
 - **Evaluasi:** hold-out 80/20 dan 5-Fold Cross-Validation dengan Silhouette, Davies-Bouldin, dan Calinski-Harabasz. Semua hasil memakai `random_state = 42`.
 
@@ -23,11 +23,15 @@ Pola penggunaan perangkat listrik pada sebuah rumah pintar berbeda-beda menurut 
 |---|---|
 | `B04_PolaPenggunaanPerangkatRumahPintar_UTS_Milestone1.ipynb` | Notebook Milestone 1 (bagian A sampai W) |
 | `B04_PolaPenggunaanPerangkatRumahPintar_Milestone2.ipynb` | Notebook Milestone 2: model tambahan DBSCAN, perbandingan, uji stabilitas |
+| `B04_PolaPenggunaanPerangkatRumahPintar_Milestone3.ipynb` | Notebook Milestone 3: analisis fitur, feature engineering, feature selection, perbandingan konfigurasi fitur |
 | `report/Laporan_UTS_Milestone1_B04.pdf` | Laporan UTS Milestone 1 |
 | `report/Laporan_Milestone2_B04.pdf` | Laporan Milestone 2 |
+| `report/Laporan_Milestone3_B04.pdf` | Laporan Milestone 3 |
+| `docs/FITUR_MILESTONE3.md` | Dokumentasi fitur sebelum dan sesudah feature engineering dan feature selection |
 | `docs/DATASET.md` | Dokumentasi sumber dan karakteristik dataset |
 | `results/` | Tabel hasil Milestone 1 (CSV) dan grafik (`results/figures/`) |
 | `results/milestone2/` | Tabel hasil Milestone 2 (CSV) dan grafik (`results/milestone2/figures/`) |
+| `results/milestone3/` | Tabel hasil Milestone 3 (CSV) dan grafik (`results/milestone3/figures/`) |
 | `requirements.txt` | Versi library yang tercatat saat eksperimen |
 
 ## Petunjuk Penggunaan
@@ -70,6 +74,31 @@ Konfigurasi DBSCAN: eps = 3,5 dan min_samples = 10, dipilih dari 21 konfigurasi 
 - ARI antara DBSCAN dan model lain berada di sekitar nol (-0,012 sampai 0,021).
 - Di antara model lama, Agglomerative k=2 terbaik pada metrik internal; K-Means paling stabil.
 - Variasi GMM (jenis kovarian dan jumlah komponen) belum dijalankan dan masuk rencana tahap berikutnya.
+
+## Milestone 3: Feature Engineering dan Feature Selection
+Dataset dan rumusan masalah tidak berubah. Model kandidat: K-Means (baseline) dan Agglomerative (ward), k = 2 dan k = 3. Empat konfigurasi fitur dibandingkan dengan hold-out 80/20, 5-fold acak, dan 5 blok waktu (semua praproses dilatih hanya pada bagian latih).
+
+| Konfigurasi | Isi | Jumlah fitur |
+|---|---|---|
+| A (Original) | 22 fitur asli | 22 |
+| B (Engineered) | A, daya perangkat di-log1p (satuan watt), ditambah Heating total dan Kitchen total | 24 |
+| C (Selected) | A tanpa Garage door (Variance Threshold 0,001 pada skala min-max) | 21 |
+| D (Engineered + Selected) | B tanpa Garage door | 23 |
+
+Silhouette / Davies-Bouldin rata-rata dari tiga skema, dihitung di ruang acuan (22 fitur asli terstandar) agar konfigurasi dapat dibandingkan. Tabel lengkap: `results/milestone3/m3_ringkasan_tiga_skema.csv`.
+
+| Model | A | B | C | D |
+|---|---|---|---|---|
+| Agglomerative k=2 | 0,143 / 2,740 | 0,169 / 3,464 | 0,141 / 2,629 | 0,169 / 3,456 |
+| Agglomerative k=3 | 0,122 / 2,960 | 0,070 / 3,423 | 0,127 / 2,917 | 0,071 / 3,365 |
+| K-Means k=2 | 0,097 / 3,348 | 0,098 / 3,498 | 0,100 / 3,365 | 0,097 / 3,499 |
+| K-Means k=3 | 0,096 / 2,819 | 0,081 / 3,268 | 0,099 / 2,830 | 0,081 / 3,265 |
+
+- 15 dari 22 fitur sangat miring (|skewness| > 1), termasuk seluruh 13 fitur daya. Korelasi antar fitur rendah (tertinggi 0,522), sehingga tidak ada fitur redundan. Hanya Garage door yang hampir konstan.
+- Feature engineering menaikkan skor di ruang fitur sendiri, tetapi tidak lebih baik daripada A di ruang acuan pada skema mana pun bila Silhouette dan Davies-Bouldin dilihat bersamaan. Pemeriksaan silang (`results/milestone3/m3_evaluasi_silang_ruang.csv`) menunjukkan kenaikan pada K-Means terutama berasal dari ruang fitur, bukan cluster yang lebih baik.
+- Seleksi fitur (membuang Garage door) tidak mengubah hasil secara bermakna (ARI K-Means terhadap A 0,987 sampai 0,993).
+- Keputusan: tahap berikutnya memakai Konfigurasi C dengan K-Means sebagai model utama dan Agglomerative sebagai pembanding.
+- Pengaruh kelompok fitur cuaca belum diuji dan masuk rencana tahap berikutnya.
 
 ## Keterbatasan
 - Interval 1 baris = 1 menit dan zona waktu UTC-5 adalah asumsi dari pola data, bukan keterangan resmi dataset.

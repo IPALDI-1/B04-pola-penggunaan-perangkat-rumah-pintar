@@ -1,0 +1,21 @@
+,,korelasi
+Furnace 1 [kW],Furnace 2 [kW],0.5222527092465375
+humidity,visibility,-0.507833276019027
+cloudCover,visibility,-0.4847539227209563
+humidity,windSpeed,-0.4578939698060443
+Furnace 1 [kW],temperature,-0.43262716074837043
+Wine cellar [kW],temperature,0.3621048735548691
+humidity,cloudCover,0.35790852838499776
+Furnace 2 [kW],temperature,-0.356620062016884
+Home office [kW],hour_sin,-0.33024361628117477
+Well [kW],Living room [kW],0.31938751812179955
+Kitchen 14 [kW],Living room [kW],0.29904539216440457
+cloudCover,pressure,-0.2957342941180497
+windSpeed,pressure,-0.2502896820320938
+Microwave [kW],Living room [kW],0.21862799964885943
+Fridge [kW],temperature,0.19795458331934582
+Kitchen 14 [kW],Well [kW],0.19178981621098518
+Well [kW],hour_cos,-0.18755730360926345
+windSpeed,visibility,0.1841594371262562
+temperature,pressure,-0.1801625107417583
+Fridge [kW],Wine cellar [kW],0.17162952227897474
