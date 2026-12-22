@@ -1,0 +1,9 @@
+Konfigurasi,Model,Perangkat (%),Cuaca (%),Waktu (%),AMI jam,AMI bulan
+"A (konfigurasi C, dengan cuaca)",K-Means k=2,70.1,28.4,1.5,0.01,0.172
+"A (konfigurasi C, dengan cuaca)",K-Means k=3,22.4,77.3,0.3,0.005,0.166
+"A (konfigurasi C, dengan cuaca)",Agglomerative k=2,3.0,95.7,1.3,0.007,0.012
+"A (konfigurasi C, dengan cuaca)",Agglomerative k=3,34.9,63.3,1.7,0.052,0.011
+B (berbasis perilaku),K-Means k=2,97.5,0.0,2.5,0.061,0.002
+B (berbasis perilaku),K-Means k=3,98.1,0.0,1.9,0.052,0.087
+B (berbasis perilaku),Agglomerative k=2,97.8,0.0,2.2,0.063,0.001
+B (berbasis perilaku),Agglomerative k=3,99.8,0.0,0.2,0.068,0.005
