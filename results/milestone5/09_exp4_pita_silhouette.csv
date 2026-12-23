@@ -1,0 +1,4 @@
+Model,Silhouette < 0 (%),"0 sampai 0,25 (%)","Silhouette >= 0,25 (%)"
+B k=2 (model utama),12.7,20.3,67.0
+B k=3 (pembanding),11.5,83.0,5.5
+A k=2 (baseline M3),13.6,85.7,0.6

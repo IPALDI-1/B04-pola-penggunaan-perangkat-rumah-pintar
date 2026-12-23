@@ -1,0 +1,11 @@
+Segmen,Nilai,Jumlah jam,Sil B k=2,Bermasalah B (%),Di cluster aktivitas (%),Sil A k=2,Bermasalah A (%)
+Blok jam,00-05,1695,0.368,0.9,1.2,0.115,12.4
+Blok jam,06-11,1695,0.198,20.6,34.0,0.091,15.0
+Blok jam,12-17,1667,0.245,14.0,16.4,0.106,13.9
+Blok jam,18-23,1662,0.246,15.3,18.2,0.109,13.1
+Hari,Akhir pekan,1926,0.247,15.3,18.1,0.099,14.0
+Hari,Hari kerja,4793,0.272,11.7,17.2,0.107,13.5
+Musim,Dingin (Des-Feb),1407,0.233,15.0,20.4,0.049,23.7
+Musim,Gugur (Sep-Nov),1755,0.267,13.8,18.2,0.102,13.7
+Musim,Panas (Jun-Agu),1770,0.269,11.1,15.5,0.163,2.7
+Musim,Semi (Mar-Mei),1787,0.282,11.4,16.3,0.094,16.4

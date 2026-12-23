@@ -1,0 +1,13 @@
+,cluster 0 (cocok),cluster 1 bermasalah,cluster 1 cocok
+Dishwasher [kW],28,53,41
+Furnace 1 [kW],92,132,144
+Furnace 2 [kW],132,155,161
+Home office [kW],82,85,66
+Fridge [kW],61,75,77
+Wine cellar [kW],41,48,44
+Kitchen 12 [kW],2,6,7
+Kitchen 14 [kW],2,25,54
+Barn [kW],58,65,46
+Well [kW],7,45,80
+Microwave [kW],6,26,63
+Living room [kW],8,134,248

@@ -1,0 +1,4 @@
+Model,Silhouette min,Silhouette maks,ARI vs acuan min,ARI vs acuan rata-rata,Seed identik dgn acuan (dari 20)
+B k=2 (model utama),0.085,0.493,0.011,0.631,11
+B k=3 (pembanding),0.075,0.26,0.014,0.52,5
+A k=2 (baseline M3),0.104,0.412,-0.003,0.568,0

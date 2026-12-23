@@ -1,0 +1,25 @@
+{
+  "split": "acak 80/20, random_state=42 (6719 latih, 1680 uji); eksperimen hanya memakai data latih",
+  "model": {
+    "B k=2 (model utama)": {
+      "representasi": "B",
+      "k": 2,
+      "n_init": 100,
+      "random_state": 42
+    },
+    "B k=3 (pembanding)": {
+      "representasi": "B",
+      "k": 3,
+      "n_init": 100,
+      "random_state": 42
+    },
+    "A k=2 (baseline M3)": {
+      "representasi": "A",
+      "k": 2,
+      "n_init": 100,
+      "random_state": 42
+    }
+  },
+  "eksperimen_3": "k=2..8; stabilitas ARI dari 5 seed (0-4), n_init=10",
+  "eksperimen_6": "20 seed (0-19) n_init=1; 30 bootstrap (RandomState(0), seed model 0-29, n_init=10); noise sd 0.1/0.25/0.5, 10 ulangan"
+}

@@ -1,6 +1,6 @@
 # B04 - Pola Penggunaan Perangkat Rumah Pintar
 
-Repository ini memuat artefak project mata kuliah **IF2116 Pembelajaran Mesin**: **UTS Milestone 1**, **Milestone 2**, **Milestone 3**, dan **Milestone 4**.
+Repository ini memuat artefak project mata kuliah **IF2116 Pembelajaran Mesin**: **UTS Milestone 1**, **Milestone 2**, **Milestone 3**, **Milestone 4**, dan **Milestone 5**.
 
 | | |
 |---|---|
@@ -14,7 +14,7 @@ Repository ini memuat artefak project mata kuliah **IF2116 Pembelajaran Mesin**:
 Pola penggunaan perangkat listrik pada sebuah rumah pintar berbeda-beda menurut waktu dan kondisi cuaca, tetapi pola tersebut belum terlihat jelas dari data konsumsi mentah. Project ini mengelompokkan jam-jam penggunaan listrik ke dalam cluster dengan karakteristik konsumsi perangkat yang serupa, lalu menafsirkannya sebagai pola penggunaan perangkat.
 
 - **Jenis masalah:** unsupervised learning (clustering), tanpa target atau label.
-- **Metode:** K-Means (baseline), Gaussian Mixture Model dan Agglomerative Clustering (kandidat), PCA (uji reduksi dimensi). Milestone 2 menambahkan **DBSCAN**. Milestone 3 menguji **feature engineering dan feature selection** pada K-Means dan Agglomerative. Milestone 4 menguji **representasi berbasis perilaku** (tanpa cuaca pada perhitungan jarak) dibandingkan model terbaik Milestone 3.
+- **Metode:** K-Means (baseline), Gaussian Mixture Model dan Agglomerative Clustering (kandidat), PCA (uji reduksi dimensi). Milestone 2 menambahkan **DBSCAN**. Milestone 3 menguji **feature engineering dan feature selection** pada K-Means dan Agglomerative. Milestone 4 menguji **representasi berbasis perilaku** (tanpa cuaca pada perhitungan jarak) dibandingkan model terbaik Milestone 3. Milestone 5 mendiagnosis kegagalan model (analisis distribusi kesalahan, segmen, sensitivitas k, Silhouette analysis, kekokohan dan kestabilan).
 - **Unit observasi:** satu jam (agregasi rata-rata dari data per menit), 8.399 observasi dan 22 fitur.
 - **Evaluasi:** hold-out 80/20 dan 5-Fold Cross-Validation dengan Silhouette, Davies-Bouldin, dan Calinski-Harabasz. Semua hasil memakai `random_state = 42`.
 
@@ -25,17 +25,21 @@ Pola penggunaan perangkat listrik pada sebuah rumah pintar berbeda-beda menurut 
 | `B04_PolaPenggunaanPerangkatRumahPintar_Milestone2.ipynb` | Notebook Milestone 2: model tambahan DBSCAN, perbandingan, uji stabilitas |
 | `B04_PolaPenggunaanPerangkatRumahPintar_Milestone3.ipynb` | Notebook Milestone 3: analisis fitur, feature engineering, feature selection, perbandingan konfigurasi fitur |
 | `B04_PolaPenggunaanPerangkatRumahPintar_Milestone4.ipynb` | Notebook Milestone 4: diagnosis model, representasi berbasis perilaku, eksperimen A vs B, rekomendasi model |
+| `B04_PolaPenggunaanPerangkatRumahPintar_Milestone5.ipynb` | Notebook Milestone 5: analisis evaluasi lanjutan dan diagnosis (5 eksperimen), rencana optimasi |
 | `report/Laporan_UTS_Milestone1_B04.pdf` | Laporan UTS Milestone 1 |
 | `report/Laporan_Milestone2_B04.pdf` | Laporan Milestone 2 |
 | `report/Laporan_Milestone3_B04.pdf` | Laporan Milestone 3 |
 | `report/Laporan_Milestone4_B04.pdf` | Laporan Milestone 4 |
+| `report/Laporan_Milestone5_B04.pdf` | Laporan Milestone 5 |
 | `docs/FITUR_MILESTONE3.md` | Dokumentasi fitur sebelum dan sesudah feature engineering dan feature selection |
 | `docs/REPRESENTASI_MILESTONE4.md` | Dokumentasi representasi yang dipakai pada Milestone 4 (eksperimen A dan B) |
+| `docs/DIAGNOSIS_MILESTONE5.md` | Definisi kesalahan pada clustering, model yang didiagnosis, dan konfigurasi eksperimen Milestone 5 |
 | `docs/DATASET.md` | Dokumentasi sumber dan karakteristik dataset |
 | `results/` | Tabel hasil Milestone 1 (CSV) dan grafik (`results/figures/`) |
 | `results/milestone2/` | Tabel hasil Milestone 2 (CSV) dan grafik (`results/milestone2/figures/`) |
 | `results/milestone3/` | Tabel hasil Milestone 3 (CSV) dan grafik (`results/milestone3/figures/`) |
 | `results/milestone4/` | Tabel hasil Milestone 4 (CSV) dan grafik (`results/milestone4/figures/`) |
+| `results/milestone5/` | Tabel hasil Milestone 5 (CSV), konfigurasi eksperimen (JSON), dan grafik (`results/milestone5/figures/`) |
 | `requirements.txt` | Versi library yang tercatat saat eksperimen |
 
 ## Petunjuk Penggunaan
@@ -129,6 +133,24 @@ Hasil 5-fold acak (rata-rata dari 5 lipatan). Sil A = Silhouette label dinilai d
 - **Rekomendasi untuk tahap berikutnya (P12):** K-Means pada representasi B dengan k=2 (`n_init=100`), dengan K-Means B k=3 sebagai pembanding.
 - Experiment C (kombinasi) belum dijalankan.
 
+## Milestone 5: Evaluasi Lanjutan dan Analisis Diagnostik
+Dataset dan rumusan masalah tidak berubah. Milestone 5 tidak mencari skor yang lebih tinggi, tetapi menemukan bukti kapan, di mana, dan mengapa model clustering gagal. Model yang didiagnosis (K-Means, `n_init=100`, data latih): **B k=2** (model utama), **B k=3** (pembanding), dan **A k=2** (baseline Milestone 3). Karena tidak ada label, "kesalahan" didefinisikan sebagai jam dengan Silhouette negatif (`docs/DIAGNOSIS_MILESTONE5.md`). Lima dari enam area eksperimen dikerjakan; Learning Curve tidak dikerjakan karena clustering tanpa label tidak memiliki skor latih dan validasi.
+
+| Model | Silhouette | Jam bermasalah (%) | Ukuran cluster (%) |
+|---|---|---|---|
+| B k=2 (model utama) | 0,264 | 12,7 | 82,5 / 17,5 |
+| B k=3 (pembanding) | 0,123 | 11,5 | 62,8 / 22,3 / 14,8 |
+| A k=2 (baseline M3) | 0,105 | 13,6 | 65,2 / 34,8 |
+
+Temuan diagnostik (tabel di `results/milestone5/`):
+1. **Kesalahan terkonsentrasi.** Seluruh 854 jam bermasalah pada B k=2 berada di cluster aktivitas, yang 72,7% jamnya bermasalah. Jam bermasalah berdaya sedang (batas antara dua cluster tidak tegas).
+2. **Kelemahan bersifat temporal.** Persen jam bermasalah 0,9% (00-05) sampai 20,6% (06-11), selisih 19,7 poin persen; antar musim hanya 3,9 poin. Baseline A kebalikannya: 2,6 poin antar blok jam, 21,0 poin antar musim.
+3. **Sensitif terhadap k.** B k=2 dan k=3 stabil (ARI 0,998 dan 0,996); k=4 sampai 8 tidak stabil (ARI 0,47 sampai 0,74) dan membentuk cluster 1,5%.
+4. **Rata-rata Silhouette menyembunyikan ketimpangan.** Cluster baseline 0,332 dan cluster aktivitas -0,056.
+5. **Sensitif terhadap inisialisasi.** Dengan `n_init=1`, hanya 11 dari 20 seed menemukan solusi terbaik B k=2; solusi ber-Silhouette tertinggi (0,493) memisahkan 100 jam ekstrem (Kitchen 12 menyala), jadi pemilihan model tidak boleh bergantung pada Silhouette saja.
+- Bootstrap B k=2: ARI rata-rata 0,934 (dua dari 30 ulangan di bawah 0,9); terhadap noise sd 0,1 sampai 0,5, ARI 0,968 turun ke 0,816.
+- **Rencana Milestone 6:** perlakuan skala fitur daya, pengelompokan perangkat, pemeriksaan jam ekstrem, Gaussian Mixture, protokol pemilihan model, dan evaluasi pada data uji. Semua masih berupa hipotesis.
+
 ## Keterbatasan
 - Interval 1 baris = 1 menit dan zona waktu UTC-5 adalah asumsi dari pola data, bukan keterangan resmi dataset.
 - Pembagian data dan Cross-Validation dilakukan secara acak pada data deret waktu.
@@ -136,3 +158,4 @@ Hasil 5-fold acak (rata-rata dari 5 lipatan). Sil A = Silhouette label dinilai d
 - Tidak ada label kebenaran, sehingga evaluasi hanya memakai metrik internal dan interpretasi manual.
 - Data hanya mencakup 1 Januari sampai 15 Desember 2016 (satu tahun, tidak ada musim yang berulang), sehingga kestabilan pola antar tahun belum dapat diuji.
 - Perbandingan A dan B memakai ruang fitur yang berbeda; metrik pada ruang A dan ruang B masing-masing menguntungkan salah satu eksperimen.
+- Milestone 5: "kesalahan" didefinisikan lewat Silhouette negatif (ukuran kecocokan, bukan benar atau salah terhadap kelas); diagnosis memakai data latih saja; jumlah ulangan pada uji kekokohan terbatas; dugaan penyebab belum diuji dan menjadi bahan Milestone 6.

@@ -1,0 +1,8 @@
+Model,Cluster,Jumlah jam,Silhouette rata-rata,Jam bermasalah,Bermasalah (%)
+B k=2 (model utama),0,5545,0.332,0,0.0
+B k=2 (model utama),1,1174,-0.056,854,72.7
+B k=3 (pembanding),0,4221,0.164,0,0.0
+B k=3 (pembanding),1,1501,0.132,48,3.2
+B k=3 (pembanding),2,997,-0.059,727,72.9
+A k=2 (baseline M3),0,4380,0.147,0,0.0
+A k=2 (baseline M3),1,2339,0.025,915,39.1

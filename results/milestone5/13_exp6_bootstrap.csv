@@ -1,0 +1,4 @@
+Model,Silhouette rata-rata,Silhouette sd,ARI vs acuan rata-rata,ARI min,"Bootstrap ARI < 0,9",Cluster terkecil min (%)
+B k=2 (model utama),0.262,0.02,0.934,0.225,2,16.3
+B k=3 (pembanding),0.141,0.044,0.839,0.26,6,6.1
+A k=2 (baseline M3),0.104,0.004,0.891,0.659,14,32.8
