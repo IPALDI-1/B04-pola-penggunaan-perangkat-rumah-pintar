@@ -1,0 +1,38 @@
+{
+  "Agglomerative": {
+    "hyperparameter": "k=2, linkage=ward, skala=robust",
+    "parameter_tetap": {
+      "penetapan_data_baru": "centroid terdekat"
+    },
+    "silhouette_ruang_acuan_cv": 0.281,
+    "sd_cv": 0.014,
+    "cluster_terkecil_pct": 5.95,
+    "kestabilan_ari": 1.0,
+    "validasi": "5-fold KFold(shuffle=True, random_state=42) pada data latih 6.719 jam"
+  },
+  "GMM": {
+    "hyperparameter": "k=2, kovarian=tied, skala=robust",
+    "parameter_tetap": {
+      "n_init": 5,
+      "max_iter": 300,
+      "random_state": 42
+    },
+    "silhouette_ruang_acuan_cv": 0.281,
+    "sd_cv": 0.014,
+    "cluster_terkecil_pct": 5.95,
+    "kestabilan_ari": 1.0,
+    "validasi": "5-fold KFold(shuffle=True, random_state=42) pada data latih 6.719 jam"
+  },
+  "KMeans": {
+    "hyperparameter": "k=2, skala=robust",
+    "parameter_tetap": {
+      "n_init": 100,
+      "random_state": 42
+    },
+    "silhouette_ruang_acuan_cv": 0.281,
+    "sd_cv": 0.014,
+    "cluster_terkecil_pct": 5.95,
+    "kestabilan_ari": 1.0,
+    "validasi": "5-fold KFold(shuffle=True, random_state=42) pada data latih 6.719 jam"
+  }
+}

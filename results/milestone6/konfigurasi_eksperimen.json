@@ -1,0 +1,20 @@
+{
+  "split": "acak 80/20, random_state=42 (6719 latih, 1680 uji); tuning hanya memakai data latih",
+  "representasi": "B (12 perangkat + hour_sin, hour_cos, weekend = 15 fitur)",
+  "validasi": "5-fold KFold(shuffle=True, random_state=42) pada data latih; praproses di dalam Pipeline",
+  "aturan_seleksi": "lulus bila cluster terkecil >= 5% di setiap lipatan dan kestabilan ARI >= 0.90; urut Silhouette ruang acuan, lalu sd",
+  "ruang_pencarian": {
+    "KMeans": "k 2-6 x skala {standard, log1p_standard, robust}; n_init=100",
+    "GMM": "k 2-6 x covariance_type {full, tied, diag, spherical} x skala; n_init=5, max_iter=300",
+    "Agglomerative": "k 2-6 x linkage {ward, average, complete} x skala"
+  },
+  "model_akhir": {
+    "algoritma": "KMeans",
+    "k": 2,
+    "skala": "standard",
+    "n_init": 100,
+    "random_state": 42,
+    "silhouette_latih": 0.264,
+    "silhouette_uji": 0.252
+  }
+}

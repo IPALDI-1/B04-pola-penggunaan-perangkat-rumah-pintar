@@ -1,6 +1,6 @@
 # B04 - Pola Penggunaan Perangkat Rumah Pintar
 
-Repository ini memuat artefak project mata kuliah **IF2116 Pembelajaran Mesin**: **UTS Milestone 1**, **Milestone 2**, **Milestone 3**, **Milestone 4**, dan **Milestone 5**.
+Repository ini memuat artefak project mata kuliah **IF2116 Pembelajaran Mesin**: **UTS Milestone 1**, **Milestone 2**, **Milestone 3**, **Milestone 4**, **Milestone 5**, dan **Milestone 6**.
 
 | | |
 |---|---|
@@ -14,7 +14,7 @@ Repository ini memuat artefak project mata kuliah **IF2116 Pembelajaran Mesin**:
 Pola penggunaan perangkat listrik pada sebuah rumah pintar berbeda-beda menurut waktu dan kondisi cuaca, tetapi pola tersebut belum terlihat jelas dari data konsumsi mentah. Project ini mengelompokkan jam-jam penggunaan listrik ke dalam cluster dengan karakteristik konsumsi perangkat yang serupa, lalu menafsirkannya sebagai pola penggunaan perangkat.
 
 - **Jenis masalah:** unsupervised learning (clustering), tanpa target atau label.
-- **Metode:** K-Means (baseline), Gaussian Mixture Model dan Agglomerative Clustering (kandidat), PCA (uji reduksi dimensi). Milestone 2 menambahkan **DBSCAN**. Milestone 3 menguji **feature engineering dan feature selection** pada K-Means dan Agglomerative. Milestone 4 menguji **representasi berbasis perilaku** (tanpa cuaca pada perhitungan jarak) dibandingkan model terbaik Milestone 3. Milestone 5 mendiagnosis kegagalan model (analisis distribusi kesalahan, segmen, sensitivitas k, Silhouette analysis, kekokohan dan kestabilan).
+- **Metode:** K-Means (baseline), Gaussian Mixture Model dan Agglomerative Clustering (kandidat), PCA (uji reduksi dimensi). Milestone 2 menambahkan **DBSCAN**. Milestone 3 menguji **feature engineering dan feature selection** pada K-Means dan Agglomerative. Milestone 4 menguji **representasi berbasis perilaku** (tanpa cuaca pada perhitungan jarak) dibandingkan model terbaik Milestone 3. Milestone 5 mendiagnosis kegagalan model (analisis distribusi kesalahan, segmen, sensitivitas k, Silhouette analysis, kekokohan dan kestabilan). Milestone 6 melakukan **hyperparameter tuning** (Grid Search, validasi silang 5 lipatan) pada K-Means, GMM, dan Agglomerative, membandingkan kandidat, dan menetapkan model akhir.
 - **Unit observasi:** satu jam (agregasi rata-rata dari data per menit), 8.399 observasi dan 22 fitur.
 - **Evaluasi:** hold-out 80/20 dan 5-Fold Cross-Validation dengan Silhouette, Davies-Bouldin, dan Calinski-Harabasz. Semua hasil memakai `random_state = 42`.
 
@@ -26,20 +26,24 @@ Pola penggunaan perangkat listrik pada sebuah rumah pintar berbeda-beda menurut 
 | `B04_PolaPenggunaanPerangkatRumahPintar_Milestone3.ipynb` | Notebook Milestone 3: analisis fitur, feature engineering, feature selection, perbandingan konfigurasi fitur |
 | `B04_PolaPenggunaanPerangkatRumahPintar_Milestone4.ipynb` | Notebook Milestone 4: diagnosis model, representasi berbasis perilaku, eksperimen A vs B, rekomendasi model |
 | `B04_PolaPenggunaanPerangkatRumahPintar_Milestone5.ipynb` | Notebook Milestone 5: analisis evaluasi lanjutan dan diagnosis (5 eksperimen), rencana optimasi |
+| `B04_PolaPenggunaanPerangkatRumahPintar_Milestone6.ipynb` | Notebook Milestone 6: tuning hyperparameter, perbandingan multi-model, pemilihan model akhir |
 | `report/Laporan_UTS_Milestone1_B04.pdf` | Laporan UTS Milestone 1 |
 | `report/Laporan_Milestone2_B04.pdf` | Laporan Milestone 2 |
 | `report/Laporan_Milestone3_B04.pdf` | Laporan Milestone 3 |
 | `report/Laporan_Milestone4_B04.pdf` | Laporan Milestone 4 |
 | `report/Laporan_Milestone5_B04.pdf` | Laporan Milestone 5 |
+| `report/Laporan_Milestone6_B04.pdf` | Laporan Milestone 6 |
 | `docs/FITUR_MILESTONE3.md` | Dokumentasi fitur sebelum dan sesudah feature engineering dan feature selection |
 | `docs/REPRESENTASI_MILESTONE4.md` | Dokumentasi representasi yang dipakai pada Milestone 4 (eksperimen A dan B) |
 | `docs/DIAGNOSIS_MILESTONE5.md` | Definisi kesalahan pada clustering, model yang didiagnosis, dan konfigurasi eksperimen Milestone 5 |
+| `docs/TUNING_MILESTONE6.md` | Ruang pencarian, protokol validasi, aturan seleksi, dan keputusan model akhir Milestone 6 |
 | `docs/DATASET.md` | Dokumentasi sumber dan karakteristik dataset |
 | `results/` | Tabel hasil Milestone 1 (CSV) dan grafik (`results/figures/`) |
 | `results/milestone2/` | Tabel hasil Milestone 2 (CSV) dan grafik (`results/milestone2/figures/`) |
 | `results/milestone3/` | Tabel hasil Milestone 3 (CSV) dan grafik (`results/milestone3/figures/`) |
 | `results/milestone4/` | Tabel hasil Milestone 4 (CSV) dan grafik (`results/milestone4/figures/`) |
 | `results/milestone5/` | Tabel hasil Milestone 5 (CSV), konfigurasi eksperimen (JSON), dan grafik (`results/milestone5/figures/`) |
+| `results/milestone6/` | Tabel hasil tuning Milestone 6 (CSV), konfigurasi (JSON), dan grafik (`results/milestone6/figures/`) |
 | `requirements.txt` | Versi library yang tercatat saat eksperimen |
 
 ## Petunjuk Penggunaan
@@ -151,6 +155,21 @@ Temuan diagnostik (tabel di `results/milestone5/`):
 - Bootstrap B k=2: ARI rata-rata 0,934 (dua dari 30 ulangan di bawah 0,9); terhadap noise sd 0,1 sampai 0,5, ARI 0,968 turun ke 0,816.
 - **Rencana Milestone 6:** perlakuan skala fitur daya, pengelompokan perangkat, pemeriksaan jam ekstrem, Gaussian Mixture, protokol pemilihan model, dan evaluasi pada data uji. Semua masih berupa hipotesis.
 
+## Milestone 6: Advanced Hyperparameter Tuning dan Model Selection
+Dataset dan rumusan masalah tidak berubah. Tiga kandidat (K-Means, Gaussian Mixture Model, Agglomerative) disetel dengan **Grid Search penuh: 120 konfigurasi, 600 pelatihan**, validasi silang 5 lipatan pada data latih (praproses di dalam Pipeline, data uji tidak dipakai untuk memilih hyperparameter). Perlakuan skala fitur (Standard, log1p lalu Standard, Robust) diperlakukan sebagai hyperparameter. Rincian ada di `docs/TUNING_MILESTONE6.md`.
+
+| Model | Konfigurasi terbaik menurut aturan | Silhouette ruang acuan (CV) | Cluster terkecil | Kestabilan (ARI) |
+|---|---|---|---|---|
+| K-Means | k=2, skala Robust | 0,281 ± 0,014 | 5,95% | 1,000 |
+| GMM | k=2, kovarian tied, skala Robust | 0,281 ± 0,014 | 5,95% | 1,000 |
+| Agglomerative | k=2, linkage ward, skala Robust | 0,281 ± 0,014 | 5,95% | 1,000 |
+
+Temuan (tabel di `results/milestone6/`):
+1. **Aturan numerik meloloskan 15 dari 120 konfigurasi** (cluster terkecil minimal 5% di setiap lipatan dan ARI minimal 0,90): K-Means 5, GMM 9, Agglomerative 1.
+2. **Konfigurasi terbaik menurut aturan hanya mendeteksi satu perangkat.** Pada skala Robust, cluster kecil (6,3% jam) memiliki daya Dishwasher rata-rata 481,6 W dibanding 1,5 W pada jam lain (sekitar 320 kali); perangkat lain hanya berbeda 0,9 sampai 2,0 kali. Pembagiannya identik pada ketiga algoritma (ARI 1,0) dan hampir tidak sepakat dengan pembagian skala Standard (ARI 0,04).
+3. **Model akhir: K-Means, k=2, StandardScaler, representasi B** (sama dengan rekomendasi Milestone 4 dan 5). Silhouette validasi silang 0,265 ± 0,012, kestabilan ARI 0,979; evaluasi data uji dilakukan sekali: Silhouette 0,252 (latih 0,264), cluster terkecil 17,1%. Tuning mengonfirmasi pilihan sebelumnya dan tidak menemukan konfigurasi yang bermakna lebih baik.
+4. Silhouette sekitar 0,25 menandakan struktur cluster lemah; hasil dibaca sebagai pengelompokan kasar jam aktif dan jam tenang.
+
 ## Keterbatasan
 - Interval 1 baris = 1 menit dan zona waktu UTC-5 adalah asumsi dari pola data, bukan keterangan resmi dataset.
 - Pembagian data dan Cross-Validation dilakukan secara acak pada data deret waktu.
@@ -159,3 +178,4 @@ Temuan diagnostik (tabel di `results/milestone5/`):
 - Data hanya mencakup 1 Januari sampai 15 Desember 2016 (satu tahun, tidak ada musim yang berulang), sehingga kestabilan pola antar tahun belum dapat diuji.
 - Perbandingan A dan B memakai ruang fitur yang berbeda; metrik pada ruang A dan ruang B masing-masing menguntungkan salah satu eksperimen.
 - Milestone 5: "kesalahan" didefinisikan lewat Silhouette negatif (ukuran kecocokan, bukan benar atau salah terhadap kelas); diagnosis memakai data latih saja; jumlah ulangan pada uji kekokohan terbatas; dugaan penyebab belum diuji dan menjadi bahan Milestone 6.
+- Milestone 6: pembagian latih-uji dan lipatan validasi acak per jam (bukan berdasarkan waktu); ruang pencarian terbatas pada tiga algoritma, k sampai 6, dan satu representasi (B); keputusan model akhir mempertimbangkan pemeriksaan isi cluster selain aturan numerik; Silhouette model akhir lemah (sekitar 0,25).

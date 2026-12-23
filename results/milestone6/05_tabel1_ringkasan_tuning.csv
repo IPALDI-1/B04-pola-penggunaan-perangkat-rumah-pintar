@@ -1,0 +1,4 @@
+Model,Metode tuning,Hyperparameter diuji,Jumlah trial,Lulus aturan,Waktu (dtk),Pelatihan (x5 lipatan)
+KMeans,Grid Search,"k, skala fitur",15,5,44,75
+GMM,Grid Search,"k, covariance_type, skala fitur",60,9,329,300
+Agglomerative,Grid Search,"k, linkage, skala fitur",45,1,267,225
