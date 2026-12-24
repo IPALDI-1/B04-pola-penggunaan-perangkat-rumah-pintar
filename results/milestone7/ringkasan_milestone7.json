@@ -1,0 +1,48 @@
+{
+  "parameter_model_akhir": {
+    "algoritma": "KMeans",
+    "n_clusters": 2,
+    "n_init": 100,
+    "random_state": 42,
+    "scaler": "StandardScaler",
+    "representasi": "B (12 perangkat + 3 fitur waktu)",
+    "split": "acak 80/20, random_state=42"
+  },
+  "versi_paket": {
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.0",
+    "scipy": "1.16.3",
+    "kagglehub": "1.0.3"
+  },
+  "sidik_jari_data": 282869332,
+  "bentuk_data_per_jam": [
+    8399,
+    22
+  ],
+  "cek_determinisme_label_identik": true,
+  "jam_bermasalah_persen": 12.58,
+  "ketahanan": {
+    "bootstrap_ari_median": 0.967,
+    "bootstrap_ari_min": 0.239,
+    "random_state_ari_min": 0.999,
+    "derau_sd_ari_rata2_min": [
+      [
+        0.1,
+        0.964,
+        0.959
+      ],
+      [
+        0.25,
+        0.908,
+        0.901
+      ],
+      [
+        0.5,
+        0.659,
+        0.3
+      ]
+    ]
+  }
+}

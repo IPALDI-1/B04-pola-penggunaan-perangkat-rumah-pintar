@@ -1,0 +1,16 @@
+,Cluster 0,Cluster 1
+Dishwasher [kW],0.02779,0.04952
+Furnace 1 [kW],0.09178,0.13565
+Furnace 2 [kW],0.13205,0.15694
+Home office [kW],0.08241,0.08007
+Fridge [kW],0.06103,0.0753
+Wine cellar [kW],0.04106,0.04679
+Kitchen 12 [kW],0.00202,0.00627
+Kitchen 14 [kW],0.00159,0.0333
+Barn [kW],0.05849,0.05961
+Well [kW],0.0073,0.05461
+Microwave [kW],0.00573,0.03648
+Living room [kW],0.00801,0.1656
+hour_sin,-0.00575,0.06273
+hour_cos,0.05534,-0.26943
+weekend,0.28453,0.29668

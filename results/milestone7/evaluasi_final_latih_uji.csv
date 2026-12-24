@@ -1,0 +1,3 @@
+Data,Jumlah jam,Silhouette,Davies-Bouldin,Calinski-Harabasz,Cluster 0 (%),Cluster 1 (%)
+Latih,6719,0.2644,2.5924,642.2756,82.5272,17.4728
+Uji,1680,0.2518,2.667,145.4566,82.8571,17.1429
